@@ -1,10 +1,14 @@
 name: Fall Scan
-
 on:
   schedule:
-    - cron: '0 1 * * 1-5'   # 09:00 HKT = 01:00 UTC
-    - cron: '0 9 * * 1-5'   # 17:00 HKT = 09:00 UTC
+    - cron: '15 1 * * 1-5'   # 09:15 HKT = 01:15 UTC - 美股
+    - cron: '30 8 * * 1-5'   # 16:30 HKT = 08:30 UTC - 港股
   workflow_dispatch:
+    inputs:
+      scan_mode:
+        description: 'US / HK / BOTH'
+        required: false
+        default: ''
 
 jobs:
   scan:
@@ -19,4 +23,12 @@ jobs:
         env:
           CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
           CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          SCAN_MODE: ${{ inputs.scan_mode }}
         run: python scan_fall.py
+      - name: Commit history
+        run: |
+          git config --global user.name "bot"
+          git config --global user.email "bot@bot.com"
+          git add *.csv || true
+          git commit -m "update fall history" || true
+          git push || true
