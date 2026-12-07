@@ -1,9 +1,14 @@
 name: Stock Scan EMA
 on:
   schedule:
-    - cron: '45 0 * * 1-5'
-    - cron: '45 8 * * 1-5'
+    - cron: '15 1 * * 1-5'
+    - cron: '30 8 * * 1-5'
   workflow_dispatch:
+    inputs:
+      scan_mode:
+        description: 'US / HK / BOTH'
+        required: false
+        default: ''
 
 jobs:
   scan:
@@ -19,11 +24,12 @@ jobs:
         env:
           CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
           CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          SCAN_MODE: ${{ inputs.scan_mode }}
         run: python scan_ema.py
       - name: Commit history
         run: |
           git config --global user.name "bot"
           git config --global user.email "bot@bot.com"
-          git add ema_triggers_history.csv || true
+          git add ema_triggers_history_us.csv ema_triggers_history_hk.csv || true
           git commit -m "update ema history" || true
           git push || true
