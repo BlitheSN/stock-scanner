@@ -28,3 +28,4 @@ jobs:
           git add triggers_history.csv hk_triggers_history.csv || true
           git commit -m "update history" || true
           git push || true
+# refresh 1209
