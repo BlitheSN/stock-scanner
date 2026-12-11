@@ -1,7 +1,7 @@
 name: Fall Scan
 on:
   schedule:
-    - cron: '15 1 * * 1-5'   # 09:15 HKT = 01:15 UTC - 美股
+    - cron: '37 2 * * *'
     - cron: '30 8 * * 1-5'   # 16:30 HKT = 08:30 UTC - 港股
   workflow_dispatch:
     inputs:
