@@ -1,7 +1,7 @@
 name: Stock Scan EMA
 on:
   schedule:
-    - cron: '15 1 * * 1-5'
+    - cron: '37 2 * * *'
     - cron: '30 8 * * 1-5'
   workflow_dispatch:
     inputs:
