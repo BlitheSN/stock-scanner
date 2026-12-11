@@ -2,7 +2,7 @@ name: Stock Scan
 
 on:
   schedule:
-    - cron: '15 1 * * 1-5'  # 香港 09:15 掃美股
+    - cron: '37 2 * * *'
     - cron: '30 8 * * 1-5'  # 香港 16:30 掃港股
   workflow_dispatch:
 
